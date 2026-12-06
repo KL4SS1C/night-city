@@ -40,3 +40,4 @@ nc-autodoc-no-money = Not enough money on the patient's account or yours: {$pric
 nc-autodoc-started = The pod seals and its arms get to work.
 nc-autodoc-finished = The pod opens. Treatment complete.
 nc-autodoc-aborted = The treatment is cut short. The fee is refunded.
+nc-autodoc-field-service = Trauma Team field treatment

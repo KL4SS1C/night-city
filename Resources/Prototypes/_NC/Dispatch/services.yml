@@ -88,6 +88,11 @@
   minimumFlight: 45
   defaultFlight: 180
   landingRadius: 14
+  landingMinimum: 5
+  fieldPrices: NCAutodoc
+  workLineInterval: 8
+  workSound:
+    path: /Audio/Items/Medical/brutepack_begin.ogg
   walkTimeout: 45
   stabiliseTime: 12
   departTime: 3

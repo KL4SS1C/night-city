@@ -40,3 +40,4 @@ nc-autodoc-no-money = Не хватает денег ни на счёте пац
 nc-autodoc-started = Капсула закрывается, манипуляторы берутся за работу.
 nc-autodoc-finished = Капсула открывается. Лечение окончено.
 nc-autodoc-aborted = Лечение прервано. Оплата возвращена.
+nc-autodoc-field-service = Лечение Trauma Team на месте

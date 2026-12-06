@@ -2,6 +2,7 @@
 
 using Content.Shared._NC.Bank;
 using Content.Shared.Roles;
+using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._NC.Dispatch;
@@ -110,6 +111,25 @@ public sealed partial class NCTraumaResponsePrototype : IPrototype
     /// <summary>How far from the patient the AV looks for open sky to land.</summary>
     [DataField]
     public int LandingRadius = 14;
+
+    /// <summary>The AV never comes down closer to the patient than this.</summary>
+    [DataField]
+    public int LandingMinimum = 5;
+
+    /// <summary>
+    /// Where the city has no autodoc at all, the crew treats the patient on the spot at this autodoc's prices and
+    /// treatment time.
+    /// </summary>
+    [DataField]
+    public EntProtoId FieldPrices = "NCAutodoc";
+
+    /// <summary>How often the crew says what it is doing while it works on the patient.</summary>
+    [DataField]
+    public TimeSpan WorkLineInterval = TimeSpan.FromSeconds(8);
+
+    /// <summary>Played on the patient while the crew works.</summary>
+    [DataField]
+    public SoundSpecifier? WorkSound;
 
     /// <summary>The crew that steps out of the AV.</summary>
     [DataField(required: true)]

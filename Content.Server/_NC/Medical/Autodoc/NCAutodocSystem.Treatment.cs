@@ -17,6 +17,8 @@ using Content.Shared._NC.Medical.Treatment;
 using Content.Shared._NC.Medical.Wounds;
 using Content.Shared.Body;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Database;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._NC.Medical.Autodoc;
@@ -50,6 +52,12 @@ public sealed partial class NCAutodocSystem
     /// <summary>What the autodoc would mend in <paramref name="patient"/> and what it would cost.</summary>
     public NCAutodocPlan BuildPlan(Entity<NCAutodocComponent> autodoc, EntityUid patient)
     {
+        return BuildPlan(autodoc.Comp, patient);
+    }
+
+    /// <summary>The quote for <paramref name="patient"/> at the prices of <paramref name="prices"/>.</summary>
+    public NCAutodocPlan BuildPlan(NCAutodocComponent prices, EntityUid patient)
+    {
         var plan = new NCAutodocPlan();
         if (!HasComp<NCMedicalBodyComponent>(patient))
         {
@@ -65,7 +73,6 @@ public sealed partial class NCAutodocSystem
             return plan;
         }
 
-        var prices = autodoc.Comp;
         var items = 0;
 
         void Add(NCAutodocLineKind kind, int count, long price)
@@ -216,6 +223,12 @@ public sealed partial class NCAutodocSystem
     /// <summary>Mends everything the quote covered.</summary>
     private void Treat(Entity<NCAutodocComponent> autodoc, EntityUid patient)
     {
+        Treat(Transform(autodoc).Coordinates, patient);
+    }
+
+    /// <summary>Mends everything a quote covers; extracted bullets land at <paramref name="tray"/>.</summary>
+    private void Treat(EntityCoordinates tray, EntityUid patient)
+    {
         if (!TryComp<NCMedicalBodyComponent>(patient, out var medical))
             return;
 
@@ -223,7 +236,7 @@ public sealed partial class NCAutodocSystem
         {
             foreach (var wound in wounds.Wounds.Values)
             {
-                ExtractForeignBody(autodoc, wound);
+                ExtractForeignBody(tray, wound);
                 if (wound.ClosureState == NCWoundClosureState.Open)
                     wound.ClosureState = NCWoundClosureState.Sutured;
                 wound.HealingProgress = 1f;
@@ -259,6 +272,46 @@ public sealed partial class NCAutodocSystem
         _medicalBodies.TryMarkDirty((patient, medical), NCMedicalDirtyDomains.All);
         _scheduler.ProcessNow(patient, TimeSpan.Zero);
         _mobState.UpdateMobState(patient);
+    }
+
+    /// <summary>Whether the city has any autodoc at all.</summary>
+    public bool AnyAutodoc()
+    {
+        return EntityQueryEnumerator<NCAutodocComponent>().MoveNext(out _, out _);
+    }
+
+    /// <summary>
+    /// A Trauma crew treats the patient on the spot where the city has no autodoc: the same quote at the prices of
+    /// <paramref name="prices"/>, paid from the patient's account after the plan's <paramref name="coverage"/>.
+    /// Returns false when there is nothing to treat or nobody pays; then the crew only stabilises.
+    /// </summary>
+    public bool TryPayFieldTreatment(EntityUid patient, NCAutodocComponent prices, float coverage, out TimeSpan duration)
+    {
+        duration = TimeSpan.Zero;
+        var plan = BuildPlan(prices, patient);
+        if (plan.Status != NCAutodocPatientStatus.Treatable)
+            return false;
+
+        var price = (long) Math.Round(plan.Total * (1f - Math.Clamp(coverage, 0f, 1f)));
+        if (price > 0)
+        {
+            if (!_bank.TryGetCharacterAccount(patient, out var account) ||
+                !_bank.TryPayService(account, prices.Department, price, Loc.GetString("nc-autodoc-field-service"), null))
+            {
+                return false;
+            }
+        }
+
+        duration = plan.Duration;
+        _adminLog.Add(LogType.Action, LogImpact.Low,
+            $"A Trauma crew started a field treatment of {ToPrettyString(patient):patient} for {price}");
+        return true;
+    }
+
+    /// <summary>Ends a field treatment: mends what an autodoc would; bullets land at <paramref name="tray"/>.</summary>
+    public void FieldTreat(EntityUid patient, EntityCoordinates tray)
+    {
+        Treat(tray, patient);
     }
 
     /// <summary>
@@ -310,7 +363,7 @@ public sealed partial class NCAutodocSystem
     }
 
     /// <summary>A bullet or splinter comes out into the autodoc's tray, still carrying its forensic identity.</summary>
-    private void ExtractForeignBody(Entity<NCAutodocComponent> autodoc, NCWoundRecord wound)
+    private void ExtractForeignBody(EntityCoordinates tray, NCWoundRecord wound)
     {
         if (wound.EmbeddedObjectId is not { } foreignBodyId)
             return;
@@ -318,7 +371,7 @@ public sealed partial class NCAutodocSystem
         var prototype = wound.EmbeddedObjectEntityPrototype ?? FallbackForeignBody;
         if (_prototypes.HasIndex<EntityPrototype>(prototype))
         {
-            var extracted = Spawn(prototype, Transform(autodoc).Coordinates);
+            var extracted = Spawn(prototype, tray);
             var forensic = EnsureComp<NCExtractedForeignBodyComponent>(extracted);
             forensic.ForeignBodyId = foreignBodyId;
             forensic.SourceProjectilePrototype = wound.SourceProjectilePrototype;

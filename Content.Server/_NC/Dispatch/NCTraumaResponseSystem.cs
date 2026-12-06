@@ -9,6 +9,7 @@ using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared._NC.Dispatch;
+using Content.Shared._NC.Medical.Autodoc;
 using Content.Shared._NC.ZLevels.Core.Components;
 using Content.Shared._NC.ZLevels.Core.EntitySystems;
 using Content.Shared.Buckle;
@@ -44,6 +45,7 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -62,6 +64,7 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         Inbound,
         Walking,
         Stabilising,
+        FieldTreatment,
         Departing,
     }
 
@@ -74,6 +77,12 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         public float Coverage;
         public EntityUid? Dropship;
         public readonly List<EntityUid> Crew = new();
+
+        /// <summary>The crew member who works on the patient; any standing crew member speaks if they fall.</summary>
+        public EntityUid? Medic;
+
+        public TimeSpan NextWorkLine;
+        public int WorkLine;
     }
 
     private readonly Dictionary<int, Response> _responses = new();
@@ -199,6 +208,23 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
             case Phase.Stabilising:
                 if (now >= response.PhaseEnds)
                     Evacuate(response, settings, now);
+                else
+                    SayWorkLine(response, settings, now, StabiliseLines);
+                break;
+
+            case Phase.FieldTreatment:
+                if (now >= response.PhaseEnds)
+                {
+                    _autodoc.FieldTreat(patient, Transform(patient).Coordinates);
+                    Say(response, Loc.GetString("nc-trauma-npc-field-done", ("patient", Content.Shared.IdentityManagement.Identity.Name(patient, EntityManager))));
+                    _popup.PopupEntity(Loc.GetString("nc-trauma-npc-field-done-self"), patient, patient, PopupType.Medium);
+                    Finish(response, settings, now, "nc-trauma-npc-treated");
+                }
+                else
+                {
+                    SayWorkLine(response, settings, now, FieldLines);
+                }
+
                 break;
 
             case Phase.Departing:
@@ -218,7 +244,7 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         var patient = response.Patient;
         var center = _transform.GetMapCoordinates(patient);
         EntityCoordinates? exit = null;
-        if (FindTile(center, settings.LandingRadius, openSky: true) is { } landing)
+        if (FindTile(center, settings.LandingRadius, openSky: true, minimum: settings.LandingMinimum) is { } landing)
         {
             var dropship = Spawn(settings.Dropship, landing);
             _transform.SetLocalRotation(dropship, _random.NextAngle());
@@ -239,6 +265,7 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         {
             var member = Spawn(mob, exit.Value);
             response.Crew.Add(member);
+            response.Medic = member;
             if (TryComp<HTNComponent>(member, out var htn))
                 _npc.SetBlackboard(member, NPCBlackboard.FollowTarget, new EntityCoordinates(patient, Vector2.Zero), htn);
         }
@@ -279,9 +306,48 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
     private void StartStabilising(Response response, NCTraumaResponsePrototype settings, TimeSpan now)
     {
         _dispatch.MarkArrived(response.Incident);
-        _popup.PopupEntity(Loc.GetString("nc-trauma-npc-stabilising"), response.Patient, PopupType.Medium);
+        _popup.PopupEntity(Loc.GetString("nc-trauma-npc-stabilising"), response.Patient, response.Patient, PopupType.Medium);
         response.Phase = Phase.Stabilising;
         response.PhaseEnds = now + settings.StabiliseTime;
+        response.WorkLine = 0;
+        response.NextWorkLine = now;
+        SayWorkLine(response, settings, now, StabiliseLines);
+    }
+
+    private static readonly LocId[] StabiliseLines =
+    [
+        "nc-trauma-npc-work-pack",
+        "nc-trauma-npc-work-iv",
+        "nc-trauma-npc-work-monitor",
+    ];
+
+    private static readonly LocId[] FieldLines =
+    [
+        "nc-trauma-npc-field-clean",
+        "nc-trauma-npc-field-suture",
+        "nc-trauma-npc-field-bone",
+        "nc-trauma-npc-field-blood",
+    ];
+
+    /// <summary>The crew says what it does to the patient, one line at a time, for everyone around.</summary>
+    private void SayWorkLine(Response response, NCTraumaResponsePrototype settings, TimeSpan now, LocId[] lines)
+    {
+        if (now < response.NextWorkLine || lines.Length == 0)
+            return;
+
+        response.NextWorkLine = now + settings.WorkLineInterval;
+        var line = lines[response.WorkLine++ % lines.Length];
+        Say(response, Loc.GetString(line, ("patient", Content.Shared.IdentityManagement.Identity.Name(response.Patient, EntityManager))));
+        _audio.PlayPvs(settings.WorkSound, response.Patient);
+    }
+
+    /// <summary>A popup over the working crew member, seen by everyone nearby.</summary>
+    private void Say(Response response, string text)
+    {
+        var speaker = response.Medic is { } medic && !TerminatingOrDeleted(medic) && !_mobState.IsIncapacitated(medic)
+            ? medic
+            : response.Crew.FirstOrDefault(member => !TerminatingOrDeleted(member) && !_mobState.IsIncapacitated(member));
+        _popup.PopupEntity(text, speaker.IsValid() ? speaker : response.Patient, PopupType.Medium);
     }
 
     /// <summary>Stabilised on the spot, then flown to a free autodoc if there is one.</summary>
@@ -290,8 +356,14 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
         var patient = response.Patient;
         _autodoc.Stabilise(patient);
 
+        Say(response, Loc.GetString("nc-trauma-npc-work-stable", ("patient", Content.Shared.IdentityManagement.Identity.Name(patient, EntityManager))));
+
         if (_autodoc.FindFreeAutodoc(_transform.GetMapCoordinates(patient)) is not { } autodoc)
         {
+            // No autodoc anywhere in the city: the crew treats the patient here, as an autodoc would.
+            if (!_autodoc.AnyAutodoc() && TryStartFieldTreatment(response, settings, now))
+                return;
+
             _popup.PopupEntity(Loc.GetString("nc-trauma-npc-no-autodoc"), patient, patient, PopupType.MediumCaution);
             Finish(response, settings, now, "nc-trauma-npc-stabilised");
             return;
@@ -308,6 +380,31 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("nc-trauma-npc-unpaid"), patient, patient, PopupType.MediumCaution);
 
         Finish(response, settings, now, "nc-trauma-npc-evacuated");
+    }
+
+    private bool TryStartFieldTreatment(Response response, NCTraumaResponsePrototype settings, TimeSpan now)
+    {
+        if (!_prototypes.TryIndex(settings.FieldPrices, out var pricesPrototype) ||
+            !pricesPrototype.TryGetComponent<NCAutodocComponent>(out var prices, _factory))
+        {
+            return false;
+        }
+
+        var patient = response.Patient;
+        if (!_autodoc.TryPayFieldTreatment(patient, prices, response.Coverage, out var duration))
+        {
+            if (_autodoc.BuildPlan(prices, patient).Status == NCAutodocPatientStatus.Treatable)
+                _popup.PopupEntity(Loc.GetString("nc-trauma-npc-field-unpaid"), patient, patient, PopupType.MediumCaution);
+            return false;
+        }
+
+        _popup.PopupEntity(Loc.GetString("nc-trauma-npc-field-start",
+            ("seconds", (int) Math.Ceiling(duration.TotalSeconds))), patient, patient, PopupType.Medium);
+        response.Phase = Phase.FieldTreatment;
+        response.PhaseEnds = now + duration;
+        response.WorkLine = 0;
+        response.NextWorkLine = now + settings.WorkLineInterval;
+        return true;
     }
 
     /// <summary>The crew boards, the AV takes off and the call is closed.</summary>
@@ -335,16 +432,17 @@ public sealed partial class NCTraumaResponseSystem : EntitySystem
     }
 
     /// <summary>
-    /// The nearest walkable floor tile within <paramref name="radius"/> of <paramref name="center"/>; with
+    /// The nearest walkable floor tile within <paramref name="radius"/> of <paramref name="center"/> and no closer
+    /// than <paramref name="minimum"/>; with
     /// <paramref name="openSky"/> only one with no floor on the level above, where an AV can come down.
     /// </summary>
-    private EntityCoordinates? FindTile(MapCoordinates center, int radius, bool openSky)
+    private EntityCoordinates? FindTile(MapCoordinates center, int radius, bool openSky, int minimum = 0)
     {
         var mapUid = _map.GetMapOrInvalid(center.MapId);
         if (!mapUid.IsValid())
             return null;
 
-        for (var ring = 0; ring <= radius; ring++)
+        for (var ring = Math.Max(0, minimum); ring <= radius; ring++)
         {
             for (var dx = -ring; dx <= ring; dx++)
             {

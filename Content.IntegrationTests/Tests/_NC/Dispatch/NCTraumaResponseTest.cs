@@ -8,6 +8,7 @@ using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._NC.Dispatch;
 using Content.Server._NC.ZLevels.Core;
+using Content.Server.Atmos.Components;
 using Content.Server.Power.Components;
 using Content.Shared._NC.ActionResolution;
 using Content.Shared._NC.Dispatch;
@@ -97,6 +98,81 @@ public sealed class NCTraumaResponseTest : GameTest
                 });
 
                 dispatch.SetPlan(900301, null);
+            });
+        }
+        finally
+        {
+            (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime,
+                settings.DepartTime) = saved;
+        }
+    }
+
+    /// <summary>
+    /// With no autodoc anywhere in the city the crew treats the patient on the spot: the wound is gone and the AV
+    /// came down away from the patient.
+    /// </summary>
+    [Test]
+    public async Task NpcCrewTreatsOnTheSpotWithoutAutodocs()
+    {
+        var dispatch = Server.System<NCDispatchSystem>();
+        var mobState = Server.System<MobStateSystem>();
+        var transform = Server.System<SharedTransformSystem>();
+        var settings = SProtoMan.Index<NCTraumaResponsePrototype>("Default");
+        var saved = (settings.FlightShare, settings.MinimumFlight, settings.WalkTimeout, settings.StabiliseTime,
+            settings.DepartTime);
+        var map = await CreateCityMap();
+        EntityUid patient = default;
+        var landedFar = false;
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                settings.FlightShare = 0f;
+                settings.MinimumFlight = TimeSpan.Zero;
+                settings.WalkTimeout = TimeSpan.Zero;
+                settings.StabiliseTime = TimeSpan.Zero;
+                settings.DepartTime = TimeSpan.FromSeconds(60);
+
+                foreach (var existing in SEntMan.EntityQuery<NCAutodocComponent>().Select(c => c.Owner).ToList())
+                    SEntMan.DeleteEntity(existing);
+
+                patient = SpawnPerson(map.GridCoords.Offset(new Vector2(2, 0)), 900302);
+                // The test map has no air: keep the vacuum from wounding the patient while the crew works.
+                SEntMan.RemoveComponent<BarotraumaComponent>(patient);
+                Wound(patient);
+                dispatch.SetPlan(900302, "Platinum");
+                mobState.ChangeMobState(patient, MobState.Critical);
+            });
+
+            var rate = Server.ResolveDependency<IGameTiming>().TickRate;
+            for (var second = 0; second < 60; second++)
+            {
+                await Server.WaitRunTicks(rate);
+                await Server.WaitPost(() =>
+                {
+                    var patientAt = transform.GetMapCoordinates(patient);
+                    foreach (var dropship in SEntMan.EntityQuery<NCTraumaDropshipComponent>().Select(c => c.Owner))
+                    {
+                        var at = transform.GetMapCoordinates(dropship);
+                        if ((at.Position - patientAt.Position).Length() >= settings.LandingMinimum - 0.5f)
+                            landedFar = true;
+                    }
+                });
+            }
+
+            await Server.WaitAssertion(() =>
+            {
+                Assert.Multiple(() =>
+                {
+                    Assert.That(landedFar, Is.True, "The AV comes down away from the patient.");
+                    Assert.That(SEntMan.GetComponent<NCWoundContainerComponent>(patient).Wounds, Is.Empty,
+                        "The crew treats the wound on the spot.");
+                    Assert.That(dispatch.GetIncidents().Any(i => i.Service == NCDispatchSystem.TraumaService),
+                        Is.False);
+                });
+
+                dispatch.SetPlan(900302, null);
             });
         }
         finally
