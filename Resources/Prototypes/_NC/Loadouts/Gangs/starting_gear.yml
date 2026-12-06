@@ -9,8 +9,9 @@
     outerClothing: NCGangTygerClawsJacket
     mask: NCGangTygerClawsMask
     shoes: ClothingShoesColorBlack
+    pocket1: NCMagazineArasakaShigure
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGArasakaShigure
 
 - type: startingGear
   id: NCGangTygerClawsEnforcerGear
@@ -34,8 +35,9 @@
     mask: NCGangTygerClawsMask
     shoes: ClothingShoesColorBlack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineArasakaWAA
   inhand:
-  - NCWeaponPistolOverlord
+  - NCWeaponRifleArasakaWAA
 
 - type: startingGear
   id: NCGangMaelstromGangerGear
@@ -45,8 +47,9 @@
     outerClothing: NCGangMaelstromJacket
     mask: NCGangMaelstromMask
     shoes: ClothingShoesBootsJack
+    pocket1: NCMagazineDaiLungMagnum
   inhand:
-  - NCWeaponPistolAvenger
+  - NCWeaponPistolDaiLungMagnum
 
 - type: startingGear
   id: NCGangMaelstromEnforcerGear
@@ -57,8 +60,9 @@
     mask: NCGangMaelstromMask
     shoes: ClothingShoesBootsJack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCBox12Gauge
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunDB2Testera
 
 - type: startingGear
   id: NCGangMaelstromBossGear
@@ -70,8 +74,9 @@
     mask: NCGangMaelstromMask
     shoes: ClothingShoesBootsJack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineMilitechBulldog
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponShotgunMilitechBulldog
 
 - type: startingGear
   id: NCGangValentinosGangerGear
@@ -81,8 +86,9 @@
     outerClothing: NCGangValentinosJacket
     mask: NCGangValentinosMask
     shoes: ClothingShoesColorWhite
+    pocket1: NCMagazineArmalite44
   inhand:
-  - NCWeaponPistolCheesemaker
+  - NCWeaponPistolArmalite44
 
 - type: startingGear
   id: NCGangValentinosEnforcerGear
@@ -93,8 +99,9 @@
     mask: NCGangValentinosMask
     shoes: ClothingShoesColorWhite
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineArmaliteM2045
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGArmaliteM2045
 
 - type: startingGear
   id: NCGangValentinosBossGear
@@ -106,8 +113,9 @@
     mask: NCGangValentinosMask
     shoes: ClothingShoesColorWhite
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCBox12mm
   inhand:
-  - NCWeaponPistolMarkIII
+  - NCWeaponPistolOverture
 
 - type: startingGear
   id: NCGangBozosGangerGear
@@ -129,8 +137,9 @@
     mask: NCGangBozosMask
     shoes: ClothingShoesColorBlack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineBudgetC13
   inhand:
-  - NCWeaponPistolStreetmaster
+  - NCWeaponPistolBudgetC13
 
 - type: startingGear
   id: NCGangBozosBossGear
@@ -142,8 +151,9 @@
     mask: NCGangBozosMask
     shoes: ClothingShoesColorBlack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCBox12Gauge
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunHomeDefender
 
 - type: startingGear
   id: NCGangInquisitorsGangerGear
@@ -165,8 +175,9 @@
     mask: NCGangInquisitorsMask
     shoes: ClothingShoesBootsJack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCBox12Gauge
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunConstM2038
 
 - type: startingGear
   id: NCGangInquisitorsBossGear
@@ -178,8 +189,9 @@
     mask: NCGangInquisitorsMask
     shoes: ClothingShoesBootsJack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineJungleReaper
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponRifleJungleReaper
 
 - type: startingGear
   id: NCGangPhilharmonicVampyresGangerGear
@@ -189,8 +201,9 @@
     outerClothing: NCGangPhilharmonicVampyresJacket
     mask: NCGangPhilharmonicVampyresMask
     shoes: ClothingShoesColorBlack
+    pocket1: NCMagazineTamayura
   inhand:
-  - NCWeaponPistolHelloCutie
+  - NCWeaponPistolTamayura
 
 - type: startingGear
   id: NCGangPhilharmonicVampyresEnforcerGear
@@ -201,8 +214,9 @@
     mask: NCGangPhilharmonicVampyresMask
     shoes: ClothingShoesColorBlack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineDarraDR12
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGDarraDR12
 
 - type: startingGear
   id: NCGangPhilharmonicVampyresBossGear
@@ -214,8 +228,9 @@
     mask: NCGangPhilharmonicVampyresMask
     shoes: ClothingShoesColorBlack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineHellbringer
   inhand:
-  - NCWeaponPistolAvenger
+  - NCWeaponPistolHellbringer
 
 - type: startingGear
   id: NCSecurityMilitechGuardGear
@@ -225,8 +240,9 @@
     head: NCMilitechStandardHelmet
     gloves: NCMilitechCombatGloves
     armor: NCMilitechArmoredVest
+    pocket1: NCMagazineMilitechViper
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGMilitechViper
 
 - type: startingGear
   id: NCSecurityMilitechHeavyGear
@@ -236,8 +252,9 @@
     head: NCMilitechStandardHelmet
     gloves: NCMilitechCombatGloves
     armor: NCMilitechArmoredVest
+    pocket1: NCMagazineMilitechBulldog
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponShotgunMilitechBulldog
 
 - type: startingGear
   id: NCSecurityBiotechnicaGuardGear
@@ -247,8 +264,9 @@
     outerClothing: ClothingOuterArmorBiotechBulletproof
     head: ClothingHeadHatBiotechCap
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineFedArmsX22
   inhand:
-  - NCWeaponPistolFederalX9
+  - NCWeaponPistolFedArmsX22
 
 - type: startingGear
   id: NCSecurityBiotechnicaHeavyGear
@@ -258,8 +276,9 @@
     outerClothing: ClothingOuterArmorBiotechBulletproof
     head: ClothingHeadHelmetBasic
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineFedArmsF3K
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGFedArmsF3K
 
 - type: startingGear
   id: NCDebtorGear
@@ -289,8 +308,9 @@
     mask: NCGangScavengersMask
     shoes: ClothingShoesBootsWork
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCBox12Gauge
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunHomeDefender
 
 - type: startingGear
   id: NCGangScavengersBossGear
@@ -302,8 +322,9 @@
     mask: NCGangScavengersMask
     shoes: ClothingShoesBootsWork
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineStolbovoyST5
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponRifleStolbovoyST5
 
 - type: startingGear
   id: NCSecurityMedicalTechnologiesGuardGear
@@ -313,8 +334,9 @@
     outerClothing: ClothingOuterArmorBasic
     head: ClothingHeadHatSurgcapBlue
     gloves: ClothingHandsGlovesLatex
+    pocket1: NCMagazineSternmeyerType35
   inhand:
-  - NCWeaponPistolP35
+  - NCWeaponPistolSternmeyerType35
 
 - type: startingGear
   id: NCSecurityMedicalTechnologiesOrderlyGear
@@ -346,8 +368,9 @@
     outerClothing: ClothingOuterCoatLabCmo
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesLatex
+    pocket1: NCMagazineColtAMT2000
   inhand:
-  - NCWeaponPistolAvenger
+  - NCWeaponPistolColtAMT2000
 
 - type: startingGear
   id: NCSecurityNightCityUniversityOfficerGear
@@ -366,8 +389,9 @@
     shoes: ClothingShoesBootsJack
     head: ClothingHeadHatBeret
     outerClothing: ClothingOuterArmorBasic
+    pocket1: NCMagazineArmalite44
   inhand:
-  - NCWeaponPistolFederalX9
+  - NCWeaponPistolArmalite44
 
 - type: startingGear
   id: NCSecurityNightCityUniversityResponderGear
@@ -377,8 +401,9 @@
     head: ClothingHeadHelmetBasic
     outerClothing: ClothingOuterArmorBasic
     eyes: ClothingEyesGlassesSecurity
+    pocket1: NCMagazineTechAssault3
   inhand:
-  - NCWeaponPistolMarkIII
+  - NCWeaponSMGTechAssault3
 
 - type: startingGear
   id: NCSecurityNightCityUniversityChiefGear
@@ -388,8 +413,9 @@
     outerClothing: ClothingOuterArmorBasic
     eyes: ClothingEyesGlassesSecurity
     neck: ClothingNeckScarfStripedBlue
+    pocket1: NCMagazineWhisperII
   inhand:
-  - NCWeaponPistolAvenger
+  - NCWeaponPistolWhisperII
 
 - type: startingGear
   id: NCSecurityNetwork54DoormanGear
@@ -409,8 +435,9 @@
     outerClothing: ClothingOuterArmorBasicSlim
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCMagazineLexington
   inhand:
-  - NCWeaponPistolFederalX9
+  - NCWeaponPistolLexington
 
 - type: startingGear
   id: NCSecurityNetwork54ResponderGear
@@ -420,8 +447,9 @@
     outerClothing: ClothingOuterArmorBasic
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCMagazineHKMP2013
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGHKMP2013
 
 - type: startingGear
   id: NCSecurityNetwork54ChiefGear
@@ -431,8 +459,9 @@
     outerClothing: ClothingOuterArmorBasic
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCMagazineCityhunter
   inhand:
-  - NCWeaponPistolOverlord
+  - NCWeaponPistolCityhunter
 
 - type: startingGear
   id: NCSecurityMarinaConciergeGear
@@ -452,8 +481,9 @@
     outerClothing: ClothingOuterArmorBasicSlim
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCMagazineSternmeyerType35
   inhand:
-  - NCWeaponPistolMarkIII
+  - NCWeaponPistolSternmeyerType35
 
 - type: startingGear
   id: NCSecurityMarinaResponderGear
@@ -464,8 +494,9 @@
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
     head: ClothingHeadHatBeret
+    pocket1: NCBox12Gauge
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunRapidAssault
 
 - type: startingGear
   id: NCSecurityMarinaChiefGear
@@ -475,8 +506,9 @@
     outerClothing: ClothingOuterArmorBasic
     ears: ClothingHeadsetGrey
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCBox12mm
   inhand:
-  - NCWeaponPistolMallorian
+  - NCWeaponPistolOverture
 
 - type: startingGear
   id: NCArasakaRemnantSleeperGear
@@ -487,8 +519,9 @@
     outerClothing: ClothingOuterArmorBulletproof
     head: ClothingHeadHelmetSwat
     mask: ClothingMaskGasSwat
+    pocket1: NCMagazineMinami10
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGMinami10
 
 - type: startingGear
   id: NCArasakaRemnantNinjaGear
@@ -509,8 +542,9 @@
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterArmorBasicSlim
     eyes: ClothingEyesGlassesSunglasses
+    pocket1: NCMagazineKenshin
   inhand:
-  - NCWeaponPistolMarkIII
+  - NCWeaponPistolKenshin
 
 - type: startingGear
   id: NCArasakaRemnantCommanderGear
@@ -520,5 +554,6 @@
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterArmorHeavy
     head: ClothingHeadHelmetSwat
+    pocket1: NCMagazineArasakaWAA
   inhand:
-  - NCWeaponRifleArasakaPrototype
+  - NCWeaponRifleArasakaWAA

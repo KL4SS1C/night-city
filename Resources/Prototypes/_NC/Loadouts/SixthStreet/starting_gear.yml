@@ -17,8 +17,9 @@
     belt: NCSixthStreetUtilityBelt
     head: NCSixthStreetFieldCap
     back: NCSixthStreetPatrolBackpack
+    pocket1: NCMagazineLexington
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponPistolLexington
 
 - type: startingGear
   id: NCSixthStreetGuardGear
@@ -35,8 +36,9 @@
     mask: NCSixthStreetBandana
     head: NCSixthStreetCombatHelmet
     back: NCSixthStreetPatrolBackpack
+    pocket1: NCMagazineMilitechViper
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGMilitechViper
 
 - type: startingGear
   id: NCSixthStreetVeteranGear
@@ -51,8 +53,9 @@
     outerClothing: NCSixthStreetBomber
     head: NCSixthStreetVeteranBeret
     belt: NCSixthStreetUtilityBelt
+    pocket1: NCMagazineCityReaper
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGCityReaper
 
 - type: startingGear
   id: NCSixthStreetScoutGear
@@ -68,8 +71,9 @@
     outerClothing: NCSixthStreetFieldJacket
     back: NCSixthStreetPatrolBackpack
     head: NCSixthStreetFieldCap
+    pocket1: NCMagazineArmaliteM2045
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGArmaliteM2045
 
 - type: startingGear
   id: NCSixthStreetMedicGear
@@ -87,8 +91,9 @@
     mask: NCSixthStreetBandana
     head: NCSixthStreetVeteranBeret
     pocket1: NCSixthStreetMedicalPouchFilled
+    pocket2: NCMagazineOmaha
   inhand:
-  - NCWeaponPistolP35
+  - NCWeaponPistolOmaha
 
 - type: startingGear
   id: NCSixthStreetQuartermasterGear
@@ -104,5 +109,6 @@
     back: NCSixthStreetDuffel
     belt: NCSixthStreetUtilityBelt
     head: NCSixthStreetFieldCap
+    pocket1: NCMagazineOmaha
   inhand:
-  - NCWeaponPistolP35
+  - NCWeaponPistolOmaha

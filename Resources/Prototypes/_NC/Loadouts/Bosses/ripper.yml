@@ -15,7 +15,7 @@
     pocket1: NCPharmaNaniteSuspensionVial
     pocket2: NCPharmaAdrenalStackVial
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponSMGSubFlechette
 
 - type: startingGear
   id: NCRipperTalkGear
@@ -56,5 +56,6 @@
     mask: NCGangScavengersMask
     shoes: ClothingShoesBootsWork
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCMagazineDarraDS1
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGDarraDS1

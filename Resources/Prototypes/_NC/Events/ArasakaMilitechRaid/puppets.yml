@@ -117,15 +117,15 @@
     armor: NCMilitechArmoredVest
   storage:
     back:
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
+    - NCMagazineMilitechDragon
+    - NCMagazineMilitechDragon
+    - NCMagazineMilitechDragon
+    - NCMagazineMilitechDragon
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolAvenger
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponRifleMilitechDragon
 
 - type: startingGear
   id: NCEventMilitechOperativeGear
@@ -140,15 +140,15 @@
     head: NCMilitechStandardHelmet
   storage:
     back:
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
+    - NCMagazineMilitechViper
+    - NCMagazineMilitechViper
+    - NCMagazineMilitechViper
+    - NCMagazineMilitechViper
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolAvenger
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGMilitechViper
 
 - type: startingGear
   id: NCEventMilitechBreacherGear
@@ -163,15 +163,15 @@
     armor: NCMilitechArmoredVest
   storage:
     back:
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
+    - NCMagazineMilitechBulldog
+    - NCMagazineMilitechBulldog
+    - NCMagazineMilitechBulldog
+    - NCMagazineMilitechBulldog
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolAvenger
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunMilitechBulldog
 
 - type: startingGear
   id: NCEventMilitechCombatMedicGear
@@ -186,14 +186,14 @@
     head: NCMilitechMedicalHelmet
   storage:
     back:
-    - NCMagazine11mmPistol
-    - NCMagazine11mmPistol
-    - NCMagazine11mmPistol
-    - NCMagazine11mmPistol
+    - NCMagazineOmaha
+    - NCMagazineOmaha
+    - NCMagazineOmaha
+    - NCMagazineOmaha
     - MedkitCombatFilled
     - RadioHandheldSecurity
   inhand:
-  - NCWeaponPistolAvenger
+  - NCWeaponPistolOmaha
 
 - type: startingGear
   id: NCEventMilitechTechnicianGear
@@ -208,13 +208,13 @@
     head: NCMilitechTechHelmet
   storage:
     back:
-    - NCMagazine9x19Pistol
-    - NCMagazine9x19Pistol
-    - NCMagazine9x19Pistol
-    - NCMagazine9x19Pistol
+    - NCMagazineLexington
+    - NCMagazineLexington
+    - NCMagazineLexington
+    - NCMagazineLexington
     - RadioHandheldSecurity
   inhand:
-  - NCWeaponPistolP35
+  - NCWeaponPistolLexington
 
 - type: startingGear
   id: NCEventProxySquadLeaderGear
@@ -228,15 +228,15 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
+    - NCMagazineArasakaWAA
+    - NCMagazineArasakaWAA
+    - NCMagazineArasakaWAA
+    - NCMagazineArasakaWAA
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolFederalX9
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponRifleArasakaWAA
 
 - type: startingGear
   id: NCEventProxyAssaultGear
@@ -251,15 +251,15 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
+    - NCMagazineMinami10
+    - NCMagazineMinami10
+    - NCMagazineMinami10
+    - NCMagazineMinami10
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolFederalX9
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponSMGMinami10
 
 - type: startingGear
   id: NCEventProxyBreacherGear
@@ -274,13 +274,13 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
-    - NCMagazine12GaugeCrusher
+    - NCBox12Gauge
+    - NCBox12Gauge
+    - NCBox12Gauge
+    - NCBox12Gauge
     - RadioHandheldSecurity
   inhand:
-  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunRapidAssault
 
 - type: startingGear
   id: NCEventProxyMarksmanGear
@@ -294,15 +294,15 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
-    - NCMagazine9x19SMG
+    - NCMagazineMinami10
+    - NCMagazineMinami10
+    - NCMagazineMinami10
+    - NCMagazineMinami10
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolP35
   inhand:
-  - NCWeaponSMGSaratoga
+  - NCWeaponSMGMinami10
 
 - type: startingGear
   id: NCEventProxyFieldMedicGear
@@ -316,12 +316,12 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
-    - NCMagazine11mmSMG
+    - NCMagazineTamayura
+    - NCMagazineTamayura
+    - NCMagazineTamayura
+    - NCMagazineTamayura
     - NCWeaponPistolP35
     - MedkitCombatFilled
     - RadioHandheldSecurity
   inhand:
-  - NCWeaponSMGShingen
+  - NCWeaponPistolTamayura
