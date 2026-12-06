@@ -88,11 +88,11 @@ nc-trauma-renewed = Trauma Team: {$plan} plan extended by {$hours} h.
 nc-trauma-expired = Trauma Team: your {$plan} plan has run out.
 nc-trauma-unsubscribed = Trauma Team subscription cancelled.
 nc-trauma-plan-silver = Silver
-nc-trauma-plan-silver-desc = Biomonitor, crew and stabilization on site.
+nc-trauma-plan-silver-desc = Biomonitor, crew, stabilization on site and a flight to a clinic autodoc; the autodoc is paid in full.
 nc-trauma-plan-gold = Gold
-nc-trauma-plan-gold-desc = Faster crew and evacuation to the clinic.
+nc-trauma-plan-gold-desc = Faster crew and evacuation to a clinic autodoc; the plan pays half the autodoc bill.
 nc-trauma-plan-platinum = Platinum
-nc-trauma-plan-platinum-desc = The fastest crew, evacuation even under fire.
+nc-trauma-plan-platinum-desc = The fastest crew, evacuation even under fire; the plan pays the whole autodoc bill.
 
 ## NCPD monitoring console
 
@@ -108,3 +108,14 @@ nc-police-monitor-title = NCPD city monitoring
 nc-police-monitor-hint = Right click a dot: name and job. No coverage in OCZ, the Hot Zone and the Reclamation Zone.
 nc-police-monitor-count = Seen: {$count}
 nc-police-monitor-no-job = no job
+
+## The city's NPC Trauma Team crew
+nc-trauma-npc-crew = Trauma Team AV crew
+nc-trauma-npc-landed = A Trauma Team AV comes down nearby. The crew is on its way to you.
+nc-trauma-npc-stabilising = Trauma Team medics get to work on the patient.
+nc-trauma-npc-no-autodoc = No clinic autodoc is free. The crew leaves you stabilised where you lie.
+nc-trauma-npc-unpaid = The autodoc holds you, but the treatment is not paid. Pay from its window, or wait for a doctor.
+nc-trauma-npc-evacuated = Call #{$id}: the patient is flown to a clinic autodoc.
+nc-trauma-npc-stabilised = Call #{$id}: the patient is stabilised on the spot.
+nc-trauma-npc-failed = Call #{$id}: the Trauma Team crew is down. The call is closed.
+nc-trauma-npc-lost = Call #{$id}: the crew found no patient. The call is closed.

@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The city's NPC Trauma Team crew (NCTraumaResponseSystem): it answers Trauma calls nobody on shift takes, walks to
+# the patient from its AV and fights back whoever shoots at it. Spawned by the response, not by mappers.
+- type: startingGear
+  id: NCTraumaNpcOperativeGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesGlassesSecurity
+    outerClothing: ClothingOuterHardsuitTraumaArmored
+    pocket1: NCMagazineMilitechViper
+  inhand:
+  - NCWeaponSMGMilitechViper
+
+- type: startingGear
+  id: NCTraumaNpcMedicGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitParamedic
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesLatex
+    mask: ClothingMaskSterile
+    outerClothing: ClothingOuterHardsuitTraumaMed
+    pocket1: NCMagazineOmaha
+  inhand:
+  - NCWeaponPistolOmaha
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanTraumaNpcBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCTraumaTeam ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 8
+    breakStress: 14
+    surrenders: false
+
+- type: entity
+  parent: NCMobHumanTraumaNpcBase
+  id: NCMobHumanTraumaNpcOperative
+  name: Trauma Team operative
+  components:
+  - type: Loadout
+    prototypes:
+    - NCTraumaNpcOperativeGear
+
+- type: entity
+  parent: NCMobHumanTraumaNpcBase
+  id: NCMobHumanTraumaNpcMedic
+  name: Trauma Team medic
+  components:
+  - type: Loadout
+    prototypes:
+    - NCTraumaNpcMedicGear

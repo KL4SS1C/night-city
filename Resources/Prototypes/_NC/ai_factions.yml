@@ -83,3 +83,9 @@
   id: NCArasakaRemnant
   friendly: [NCArasakaRemnant]
   hostile: [NCMilitechSecurity, NCScavengers]
+
+# The NPC Trauma Team crew is nobody's enemy; it only answers those who attack it.
+- type: npcFaction
+  id: NCTraumaTeam
+  friendly: [NCTraumaTeam]
+  hostile: []

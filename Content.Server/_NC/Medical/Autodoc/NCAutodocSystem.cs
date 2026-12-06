@@ -12,6 +12,7 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Database;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
+using Robust.Shared.Map;
 
 namespace Content.Server._NC.Medical.Autodoc;
 
@@ -27,6 +28,7 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <summary>Who paid a running treatment, so a cut-short treatment can be refunded.</summary>
     private readonly Dictionary<EntityUid, NCBankAccountRecord> _payers = new();
@@ -123,6 +125,32 @@ public sealed partial class NCAutodocSystem : SharedNCAutodocSystem
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// A powered, empty autodoc that is not treating anyone, the nearest one on <paramref name="near"/>'s map if
+    /// there is one there.
+    /// </summary>
+    public Entity<NCAutodocComponent>? FindFreeAutodoc(MapCoordinates near)
+    {
+        Entity<NCAutodocComponent>? best = null;
+        var bestDistance = float.MaxValue;
+        var query = EntityQueryEnumerator<NCAutodocComponent, StrapComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var autodoc, out var strap, out var xform))
+        {
+            if (autodoc.Active || strap.BuckledEntities.Count > 0 || !_power.IsPowered(uid))
+                continue;
+
+            var at = _transform.GetMapCoordinates(uid, xform);
+            var distance = at.MapId == near.MapId ? (at.Position - near.Position).Length() : float.MaxValue / 2;
+            if (best != null && distance >= bestDistance)
+                continue;
+
+            best = (uid, autodoc);
+            bestDistance = distance;
+        }
+
+        return best;
     }
 
     /// <summary>

@@ -88,11 +88,11 @@ nc-trauma-renewed = Trauma Team: тариф {$plan} продлён на {$hours}
 nc-trauma-expired = Trauma Team: срок тарифа {$plan} истёк.
 nc-trauma-unsubscribed = Подписка Trauma Team отменена.
 nc-trauma-plan-silver = Серебряный
-nc-trauma-plan-silver-desc = Биомонитор, выезд экипажа и стабилизация на месте.
+nc-trauma-plan-silver-desc = Биомонитор, бригада, стабилизация на месте и доставка в автодок клиники; автодок оплачивается полностью.
 nc-trauma-plan-gold = Золотой
-nc-trauma-plan-gold-desc = Экипаж быстрее, эвакуация в клинику.
+nc-trauma-plan-gold-desc = Более быстрая бригада и эвакуация в автодок клиники; план покрывает половину счёта автодока.
 nc-trauma-plan-platinum = Платиновый
-nc-trauma-plan-platinum-desc = Самый быстрый экипаж, эвакуация даже из-под огня.
+nc-trauma-plan-platinum-desc = Самая быстрая бригада, эвакуация даже под огнём; план покрывает весь счёт автодока.
 
 ## NCPD monitoring console
 
@@ -108,3 +108,14 @@ nc-police-monitor-title = Наблюдение NCPD за городом
 nc-police-monitor-hint = ПКМ по точке: имя и должность. В OCZ, Hot Zone и Reclamation Zone покрытия нет.
 nc-police-monitor-count = Видно: {$count}
 nc-police-monitor-no-job = без должности
+
+## Городская NPC-бригада Trauma Team
+nc-trauma-npc-crew = экипаж AV Trauma Team
+nc-trauma-npc-landed = Рядом садится AV Trauma Team. Бригада идёт к вам.
+nc-trauma-npc-stabilising = Медики Trauma Team берутся за пациента.
+nc-trauma-npc-no-autodoc = Свободного автодока в клиниках нет. Бригада оставляет вас стабилизированным на месте.
+nc-trauma-npc-unpaid = Автодок принял вас, но лечение не оплачено. Оплатите его в окне автодока или дождитесь врача.
+nc-trauma-npc-evacuated = Вызов #{$id}: пациента доставили в автодок клиники.
+nc-trauma-npc-stabilised = Вызов #{$id}: пациента стабилизировали на месте.
+nc-trauma-npc-failed = Вызов #{$id}: бригада Trauma Team выведена из строя. Вызов закрыт.
+nc-trauma-npc-lost = Вызов #{$id}: бригада не нашла пациента. Вызов закрыт.

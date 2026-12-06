@@ -261,6 +261,54 @@ public sealed partial class NCAutodocSystem
         _mobState.UpdateMobState(patient);
     }
 
+    /// <summary>
+    /// Field stabilisation by a Trauma crew: bleeding wounds are packed shut (not healed), the blood volume is
+    /// brought back to a survivable level and a patient still in clinical death is brought back. The patient
+    /// still needs a doctor or an autodoc afterwards. The irreversibly dead are left as they are.
+    /// </summary>
+    public void Stabilise(EntityUid patient, float minimumBlood = 0.7f)
+    {
+        if (!TryComp<NCMedicalBodyComponent>(patient, out var medical) ||
+            TryComp<NCPhysiologyComponent>(patient, out var physiology) &&
+            (physiology.Irreversible || physiology.Consciousness == NCConsciousnessState.BrainDead))
+        {
+            return;
+        }
+
+        if (TryComp<NCWoundContainerComponent>(patient, out var wounds))
+        {
+            foreach (var wound in wounds.Wounds.Values)
+            {
+                if (wound.ClosureState == NCWoundClosureState.Open)
+                    wound.ClosureState = NCWoundClosureState.TemporarilyClosed;
+                wound.ExternalBleedRate = 0f;
+                wound.InternalBleedRate = 0f;
+            }
+
+            _bleeding.ResetBody(patient);
+            foreach (var wound in wounds.Wounds.Values)
+                _bleeding.SynchronizeWoundSources(patient, wound);
+        }
+
+        _blood.ResetCavities(patient);
+        if (physiology is { Condition: NCPhysiologicalCondition.ClinicalArrest or NCPhysiologicalCondition.Dead })
+        {
+            // Back from clinical death: rhythm, oxygenation and blood volume are reset; the wounds remain.
+            _physiology.ResetBody(patient);
+        }
+        else if (TryComp<NCCirculationComponent>(patient, out var circulation))
+        {
+            var floor = _physiology.GetProfile(patient).NominalBloodVolume * minimumBlood;
+            if (circulation.BloodVolume < floor)
+                circulation.BloodVolume = floor;
+        }
+
+        _blood.SynchronizeSolution(patient);
+        _medicalBodies.TryMarkDirty((patient, medical), NCMedicalDirtyDomains.All);
+        _scheduler.ProcessNow(patient, TimeSpan.Zero);
+        _mobState.UpdateMobState(patient);
+    }
+
     /// <summary>A bullet or splinter comes out into the autodoc's tray, still carrying its forensic identity.</summary>
     private void ExtractForeignBody(Entity<NCAutodocComponent> autodoc, NCWoundRecord wound)
     {

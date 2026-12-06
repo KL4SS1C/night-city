@@ -70,7 +70,71 @@ public sealed partial class NCTraumaPlanPrototype : IPrototype
     [DataField]
     public TimeSpan Duration = TimeSpan.FromHours(24);
 
+    /// <summary>
+    /// Share of the autodoc bill the plan covers when the NPC crew evacuates the subscriber
+    /// (<see cref="NCTraumaResponsePrototype"/>).
+    /// </summary>
+    [DataField]
+    public float AutodocCoverage;
+
     /// <summary>Higher ranks are listed first in the dispatcher program.</summary>
     [DataField]
     public int Rank;
+}
+
+/// <summary>
+/// How the city's Trauma Team answers a call when no Trauma Team player takes it: an NPC crew lands a decorative
+/// AV near the patient, walks to them, stabilises them and flies them to a free clinic autodoc.
+/// </summary>
+[Prototype("ncTraumaResponse")]
+public sealed partial class NCTraumaResponsePrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    /// <summary>With Trauma Team players on shift, the crew flies only after a call stayed open this long.</summary>
+    [DataField]
+    public TimeSpan TakeoverDelay = TimeSpan.FromSeconds(60);
+
+    /// <summary>Share of the plan's (or the call's) response time the flight takes.</summary>
+    [DataField]
+    public float FlightShare = 0.4f;
+
+    [DataField]
+    public TimeSpan MinimumFlight = TimeSpan.FromSeconds(45);
+
+    /// <summary>Flight time of a call with no response time of its own.</summary>
+    [DataField]
+    public TimeSpan DefaultFlight = TimeSpan.FromSeconds(180);
+
+    /// <summary>How far from the patient the AV looks for open sky to land.</summary>
+    [DataField]
+    public int LandingRadius = 14;
+
+    /// <summary>The crew that steps out of the AV.</summary>
+    [DataField(required: true)]
+    public List<EntProtoId> Crew = new();
+
+    [DataField(required: true)]
+    public EntProtoId Dropship;
+
+    /// <summary>After landing the crew has this long to reach the patient before it is brought to them.</summary>
+    [DataField]
+    public TimeSpan WalkTimeout = TimeSpan.FromSeconds(45);
+
+    /// <summary>Time the crew spends stabilising the patient on the spot.</summary>
+    [DataField]
+    public TimeSpan StabiliseTime = TimeSpan.FromSeconds(12);
+
+    /// <summary>Time from boarding to the AV leaving.</summary>
+    [DataField]
+    public TimeSpan DepartTime = TimeSpan.FromSeconds(3);
+
+    /// <summary>A crew member this close to the patient has reached them.</summary>
+    [DataField]
+    public float ReachRange = 1.6f;
+
+    /// <summary>Share of the autodoc bill a paid one-off call covers.</summary>
+    [DataField]
+    public float CallAutodocCoverage;
 }

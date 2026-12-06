@@ -30,6 +30,7 @@
   price: 500
   responseTime: 600
   rank: 1
+  autodocCoverage: 0
 
 - type: ncTraumaPlan
   id: Gold
@@ -38,6 +39,7 @@
   price: 5000
   responseTime: 420
   rank: 2
+  autodocCoverage: 0.5
 
 - type: ncTraumaPlan
   id: Platinum
@@ -46,6 +48,7 @@
   price: 15000
   responseTime: 300
   rank: 3
+  autodocCoverage: 1
 
 - type: entity
   parent: BasePDACartridge
@@ -76,3 +79,41 @@
       sprite: _NC/Interface/Misc/dispatch_program.rsi
       state: dispatch
   - type: NCDispatchCartridge
+
+# The city's own Trauma Team: answers Trauma calls nobody on shift takes (NCTraumaResponseSystem).
+- type: ncTraumaResponse
+  id: Default
+  takeoverDelay: 60
+  flightShare: 0.4
+  minimumFlight: 45
+  defaultFlight: 180
+  landingRadius: 14
+  walkTimeout: 45
+  stabiliseTime: 12
+  departTime: 3
+  crew:
+  - NCMobHumanTraumaNpcOperative
+  - NCMobHumanTraumaNpcMedic
+  dropship: NCTraumaDropship
+
+# The decorative AV of the NPC crew: it comes down, waits and flies off.
+- type: entity
+  id: NCTraumaDropship
+  categories: [ HideSpawnMenu ]
+  name: Trauma Team AV
+  description: A Trauma Team aerodyne set down for a pickup. Keep clear of the fans.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/trauma_team.rsi
+    drawdepth: Overdoors
+    noRot: false
+    scale: 0.7, 0.7
+    layers:
+    - state: roof
+    - state: door-left-open
+    - state: door-right-open
+  - type: NCTraumaDropship
+    landSound:
+      path: /Audio/_NC/Vehicle/AV/av_touchdown.ogg
+    departSound:
+      path: /Audio/_NC/Vehicle/AV/av_spool_up.ogg
