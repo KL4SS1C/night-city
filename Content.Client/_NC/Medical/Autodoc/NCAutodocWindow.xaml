@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.Medical.Autodoc.NCAutodocWindow"
+                      Title="{Loc 'nc-autodoc-title'}"
+                      SetSize="420 480"
+                      MinSize="360 360">
+    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
+        <Label Name="PatientLabel" StyleClasses="LabelHeading" />
+        <Label Name="StatusLabel" FontColorOverride="#888888" />
+        <PanelContainer StyleClasses="LowDivider" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="LinesContainer" Orientation="Vertical" SeparationOverride="2" />
+        </ScrollContainer>
+        <PanelContainer StyleClasses="LowDivider" />
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'nc-autodoc-total'}" HorizontalExpand="True" />
+            <Label Name="TotalLabel" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'nc-autodoc-duration'}" HorizontalExpand="True" />
+            <Label Name="DurationLabel" />
+        </BoxContainer>
+        <ProgressBar Name="Progress" MinValue="0" MaxValue="1" Value="0" SetHeight="8" />
+        <Button Name="StartButton" Text="{Loc 'nc-autodoc-start'}" StyleClasses="OpenBoth" />
+    </BoxContainer>
+</controls:FancyWindow>

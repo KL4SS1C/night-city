@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Clinic autodoc: the patient lies down, the machine quotes the treatment, takes the fee for MedCenter and mends
+# wounds, bones, organs, blood, infection and clinical death over time. No cyberware, limbs or drugs.
+- type: entity
+  parent: BaseMachinePowered
+  id: NCAutodoc
+  name: autodoc
+  description: A clinic treatment pod. Lie down, let it read you, pay, and it closes you up with arms finer than any surgeon's. It will not touch chrome.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/stasis_bed.rsi
+    noRot: true
+    layers:
+    - state: icon
+    - state: unlit
+      shader: unshaded
+      map: [ "unlit" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        unlit:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Appearance
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Strap
+    position: Down
+    rotation: -90
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.05"
+        density: 190
+        mask:
+        - LowImpassable
+  - type: InteractionOutline
+  - type: ActivatableUI
+    key: enum.NCAutodocUiKey.Key
+    verbOnly: true
+    verbText: nc-autodoc-verb
+  - type: UserInterface
+    interfaces:
+      enum.NCAutodocUiKey.Key:
+        type: NCAutodocBoundUserInterface
+  - type: NCAutodoc
+  - type: GuideHelp
+    guides:
+    - NCDoctor
