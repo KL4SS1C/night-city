@@ -51,7 +51,7 @@
 - type: ncFixerMission
   id: NCFixerInsiderArrests
   fixer: NCFixerInsider
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-arrests
   description: nc-fixer-mission-insider-arrests-desc
@@ -75,7 +75,7 @@
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityMilitechPost
-  reward: 4000
+  reward: 3500
   reputationGain: 5
   timeLimit: 2400
 
@@ -93,14 +93,14 @@
   encounter: SecurityBiotechnicaPost
   props:
   - spawn: NCLootResearchSampleCase
-  reward: 4000
+  reward: 3500
   reputationGain: 5
   timeLimit: 2400
 
 - type: ncFixerMission
   id: NCFixerInsiderBiotechLab
   fixer: NCFixerInsider
-  tier: NCMissionTierVeryHigh
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-insider-biotech-lab
   description: nc-fixer-mission-insider-biotech-lab-desc
@@ -111,7 +111,7 @@
   encounter: SecurityBiotechnicaStronghold
   props:
   - spawn: NCLootResearchSampleCase
-  reward: 7000
+  reward: 6500
   reputationGain: 7
   reputationLoss: 5
   timeLimit: 2400
@@ -123,28 +123,28 @@
   kind: Retrieval
   name: nc-fixer-mission-insider-medtech-boosters
   description: nc-fixer-mission-insider-medtech-boosters-desc
-  minimumReputation: 25
+  minimumReputation: 50
   owner: MedicalTechnologies
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityMedicalTechnologiesLab
   props:
   - spawn: NCLootResearchSampleCase
-  reward: 5000
-  reputationGain: 6
+  reward: 8000
+  reputationGain: 8
   reputationLoss: 5
   timeLimit: 2400
 
 - type: ncFixerMission
   id: NCFixerInsiderCorporatePda
   fixer: NCFixerInsider
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-insider-corporate-pda
   description: nc-fixer-mission-insider-corporate-pda-desc
   minimumReputation: 25
   targetDepartments: [ Militech, Biotechnica ]
-  reward: 4000
+  reward: 3500
   reputationGain: 5
   timeLimit: 2400
 
@@ -282,13 +282,13 @@
   kind: Sabotage
   name: nc-fixer-mission-vlad-medtech-vats
   description: nc-fixer-mission-vlad-medtech-vats-desc
-  minimumReputation: 25
+  minimumReputation: 50
   owner: MedicalTechnologies
   item: NCMedTechVatController
   encounter: SecurityMedicalTechnologiesLab
   props:
   - spawn: NCLootResearchSampleCase
-  reward: 4500
-  reputationGain: 6
+  reward: 8000
+  reputationGain: 8
   reputationLoss: 5
   timeLimit: 2400

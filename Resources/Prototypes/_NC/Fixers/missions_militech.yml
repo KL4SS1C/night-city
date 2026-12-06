@@ -13,7 +13,7 @@
   owner: ArasakaRemnant
   item: NCMissionMilitaryPrototype
   encounter: ArasakaVaultStronghold
-  reward: 20000
+  reward: 15000
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 3000
@@ -29,7 +29,7 @@
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: ArasakaVaultStronghold
-  reward: 18000
+  reward: 15000
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 3000
@@ -59,7 +59,7 @@
   owner: SixthStreet
   item: NCMissionHotZoneTechCrate
   encounter: SixthStreetStronghold
-  reward: 8000
+  reward: 6500
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 2400
@@ -74,7 +74,7 @@
   owner: Maelstrom
   item: NCMobHumanGangMaelstromBoss
   encounter: GangMaelstromStronghold
-  reward: 9000
+  reward: 6500
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 2400
@@ -89,7 +89,7 @@
   owner: TygerClaws
   item: NCMissionSabotageTarget
   encounter: GangTygerClawsStronghold
-  reward: 7000
+  reward: 6500
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 2400
@@ -120,7 +120,7 @@
   owner: HotZone
   item: NCMissionHotZoneTechCrate
   encounter: GangScavengersStronghold
-  reward: 7000
+  reward: 6500
   reputationGain: 0
   reputationLoss: 0
   timeLimit: 2400

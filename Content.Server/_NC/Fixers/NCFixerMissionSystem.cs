@@ -163,6 +163,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         InitializeDrops();
         InitializeProps();
         InitializeInvestigation();
+        InitializeTiers();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -178,6 +179,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateTiers();
         var now = _timing.CurTime;
         if (now >= _nextCheck)
         {

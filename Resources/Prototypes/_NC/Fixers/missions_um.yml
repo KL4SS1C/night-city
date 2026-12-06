@@ -7,12 +7,12 @@
   kind: Recon
   name: nc-fixer-mission-vance-waterfront-survey
   description: nc-fixer-mission-vance-waterfront-survey-desc
-  minimumReputation: 5
+  minimumReputation: 10
   owner: MarinaSecurity
   reconPoints: 3
   encounter: SecurityMarinaPatrol
   reward: 2500
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 1800
 
 - type: ncFixerMission
@@ -38,12 +38,12 @@
   kind: Retrieval
   name: nc-fixer-mission-botha-hotel-safe
   description: nc-fixer-mission-botha-hotel-safe-desc
-  minimumReputation: 20
+  minimumReputation: 25
   owner: MarinaSecurity
   item: NCMissionCorporateFiles
   encounter: SecurityMarinaStronghold
   reward: 4000
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400
 
@@ -54,12 +54,12 @@
   kind: Sabotage
   name: nc-fixer-mission-vlad-vampyres-guest-book
   description: nc-fixer-mission-vlad-vampyres-guest-book-desc
-  minimumReputation: 20
+  minimumReputation: 25
   owner: PhilharmonicVampyres
   item: NCMissionLedgerCabinet
   encounter: GangPhilharmonicVampyresStronghold
-  reward: 3500
-  reputationGain: 5
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 1800
 

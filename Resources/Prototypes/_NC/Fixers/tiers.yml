@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-# How hard a fixer mission is. Shown to the player before taking it; it does not gate access or change rewards.
-# Rough guide: I - no guard, II - a post of two or three, III - a gang stronghold or an armed target,
+# How hard a fixer mission is. Each tier is a corridor that every random-pool mission of it must stay in
+# (NCMissionTierRules, checked at load): pay, street reputation needed, gained and lost, and the usual size of
+# the guard at one place (an encounter's average roll; a mission without an encounter is not checked). Story
+# missions (weight 0) keep their own pacing, and a corporation's internal board gives no street reputation.
+# I - no guard, II - a post of two to four, III - a gang stronghold or an armed target,
 # IV - corporate security, vaults or legend-level jobs.
 
 - type: ncMissionTier
@@ -9,21 +12,41 @@
   name: nc-mission-tier-low
   description: nc-mission-tier-low-desc
   color: "#9FE3A5"
+  reward: { min: 800, max: 2000 }
+  minimumReputation: { min: 0, max: 10 }
+  reputationGain: { min: 2, max: 3 }
+  reputationLoss: { min: 2, max: 6 }
+  defenders: { min: 0, max: 0 }
 
 - type: ncMissionTier
   id: NCMissionTierModerate
   name: nc-mission-tier-moderate
   description: nc-mission-tier-moderate-desc
   color: "#FFD23F"
+  reward: { min: 2000, max: 3500 }
+  minimumReputation: { min: 10, max: 25 }
+  reputationGain: { min: 4, max: 5 }
+  reputationLoss: { min: 3, max: 6 }
+  defenders: { min: 2, max: 4 }
 
 - type: ncMissionTier
   id: NCMissionTierHigh
   name: nc-mission-tier-high
   description: nc-mission-tier-high-desc
   color: "#FF7A3D"
+  reward: { min: 4000, max: 6500 }
+  minimumReputation: { min: 25, max: 50 }
+  reputationGain: { min: 6, max: 7 }
+  reputationLoss: { min: 4, max: 8 }
+  defenders: { min: 4, max: 7 }
 
 - type: ncMissionTier
   id: NCMissionTierVeryHigh
   name: nc-mission-tier-very-high
   description: nc-mission-tier-very-high-desc
   color: "#FF2A55"
+  reward: { min: 8000, max: 15000 }
+  minimumReputation: { min: 50, max: 100 }
+  reputationGain: { min: 8, max: 10 }
+  reputationLoss: { min: 5, max: 10 }
+  defenders: { min: 5, max: 11 }

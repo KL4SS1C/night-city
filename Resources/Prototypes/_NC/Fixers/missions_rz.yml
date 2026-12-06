@@ -7,11 +7,12 @@
   kind: Recon
   name: nc-fixer-mission-vance-reclamation-patrols
   description: nc-fixer-mission-vance-reclamation-patrols-desc
+  minimumReputation: 10
   owner: SixthStreet
   reconPoints: 3
   encounter: SixthStreetPost
   reward: 2500
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 1800
 
 - type: ncFixerMission
@@ -37,12 +38,12 @@
   kind: Sabotage
   name: nc-fixer-mission-vlad-reclamation-rent
   description: nc-fixer-mission-vlad-reclamation-rent-desc
-  minimumReputation: 15
+  minimumReputation: 25
   owner: SixthStreet
   item: NCMissionLedgerCabinet
   encounter: SixthStreetStronghold
-  reward: 3000
-  reputationGain: 5
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 1800
 
@@ -53,11 +54,11 @@
   kind: Retrieval
   name: nc-fixer-mission-botha-reclamation-arms
   description: nc-fixer-mission-botha-reclamation-arms-desc
-  minimumReputation: 20
+  minimumReputation: 25
   owner: SixthStreet
   item: NCMissionMilitaryPrototype
   encounter: SixthStreetStronghold
   reward: 4000
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400

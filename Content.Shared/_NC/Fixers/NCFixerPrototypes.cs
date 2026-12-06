@@ -142,8 +142,9 @@ public sealed partial class NCMissionProp
 }
 
 /// <summary>
-/// How hard a mission is, shown to the player before taking it. Purely informational: it does not gate access or
-/// change rewards.
+/// How hard a mission is, shown to the player before taking it. Each tier holds the corridor its random-pool
+/// missions must stay in (reward, reputation needed, gained and lost, size of the guard); story missions
+/// (weight 0) keep their own pacing. See <see cref="NCMissionTierRules"/>.
 /// </summary>
 [Prototype("ncMissionTier")]
 public sealed partial class NCMissionTierPrototype : IPrototype
@@ -161,6 +162,50 @@ public sealed partial class NCMissionTierPrototype : IPrototype
 
     [DataField(required: true)]
     public Color Color;
+
+    /// <summary>What a mission of this tier pays.</summary>
+    [DataField]
+    public NCMissionTierRange Reward = new();
+
+    /// <summary>Street reputation a mission of this tier asks for.</summary>
+    [DataField]
+    public NCMissionTierRange MinimumReputation = new();
+
+    /// <summary>Street reputation a mission of this tier gives.</summary>
+    [DataField]
+    public NCMissionTierRange ReputationGain = new();
+
+    /// <summary>Street reputation a mission of this tier takes on failure.</summary>
+    [DataField]
+    public NCMissionTierRange ReputationLoss = new();
+
+    /// <summary>
+    /// Usual size of the guard at one place (the encounter's average roll, before reputation and crew extras).
+    /// Missions without an encounter are not checked; a maximum of 0 forbids guards.
+    /// </summary>
+    [DataField]
+    public NCMissionTierRange Defenders = new();
+}
+
+/// <summary>An inclusive range a tier allows for one mission value.</summary>
+[DataDefinition]
+public sealed partial class NCMissionTierRange
+{
+    [DataField]
+    public long Min;
+
+    [DataField]
+    public long Max = long.MaxValue;
+
+    public bool Contains(double value)
+    {
+        return value >= Min && value <= Max;
+    }
+
+    public override string ToString()
+    {
+        return Max == long.MaxValue ? $"{Min}+" : $"{Min}-{Max}";
+    }
 }
 
 /// <summary>Who holds a place: a corporation, a gang or nobody. Markers and missions refer to it.</summary>

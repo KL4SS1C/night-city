@@ -57,7 +57,7 @@
   kind: Recon
   name: nc-fixer-mission-tabithaturfbozos
   description: nc-fixer-mission-tabithaturfbozos-desc
-  minimumReputation: 0
+  minimumReputation: 10
   owner: Bozos
   reconPoints: 3
   encounter: GangBozosPost
@@ -136,7 +136,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunMallorian
   fixer: NCFixerTabitha
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Collection
   name: nc-fixer-mission-tabithagunmallorian
   description: nc-fixer-mission-tabithagunmallorian-desc
@@ -152,7 +152,7 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunBurya
   fixer: NCFixerTabitha
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Collection
   name: nc-fixer-mission-tabithagunburya
   description: nc-fixer-mission-tabithagunburya-desc
@@ -168,13 +168,13 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunCopperhead
   fixer: NCFixerTabitha
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Collection
   name: nc-fixer-mission-tabithaguncopperhead
   description: nc-fixer-mission-tabithaguncopperhead-desc
   minimumReputation: 10
   reward: 2500
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 3600
   requirements:
   - !type:NCCorpItemRequirement
@@ -184,13 +184,14 @@
 - type: ncFixerMission
   id: NCFixerTabithaGunNomad
   fixer: NCFixerTabitha
-  tier: NCMissionTierVeryHigh
+  tier: NCMissionTierHigh
   kind: Collection
   name: nc-fixer-mission-tabithagunnomad
   description: nc-fixer-mission-tabithagunnomad-desc
   minimumReputation: 50
   reward: 4500
   reputationGain: 6
+  reputationLoss: 4
   timeLimit: 3600
   requirements:
   - !type:NCCorpItemRequirement
@@ -313,13 +314,13 @@
   owner: Neutral
   item: NCMissionClubSoundSystem
   reward: 2000
-  reputationGain: 4
+  reputationGain: 3
   timeLimit: 1800
 
 - type: ncFixerMission
   id: NCFixerVanceSnitch
   fixer: NCFixerVance
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Elimination
   name: nc-fixer-mission-vancesnitch
   description: nc-fixer-mission-vancesnitch-desc
@@ -341,7 +342,7 @@
   minimumReputation: 0
   launderAmount: 2000
   launderAccount: NCFixerVanceShell
-  reward: 200
+  reward: 800
   reputationGain: 3
   reputationLoss: 6
   timeLimit: 1200
@@ -349,14 +350,14 @@
 - type: ncFixerMission
   id: NCFixerVanceLaunderMedium
   fixer: NCFixerVance
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Laundering
   name: nc-fixer-mission-vancelaundermedium
   description: nc-fixer-mission-vancelaundermedium-desc
   minimumReputation: 25
   launderAmount: 5000
   launderAccount: NCFixerVanceShell
-  reward: 500
+  reward: 2000
   reputationGain: 5
   reputationLoss: 6
   timeLimit: 1200
@@ -364,22 +365,22 @@
 - type: ncFixerMission
   id: NCFixerVanceLaunderLarge
   fixer: NCFixerVance
-  tier: NCMissionTierVeryHigh
+  tier: NCMissionTierHigh
   kind: Laundering
   name: nc-fixer-mission-vancelaunderlarge
   description: nc-fixer-mission-vancelaunderlarge-desc
   minimumReputation: 50
   launderAmount: 10000
   launderAccount: NCFixerVanceShell
-  reward: 1000
-  reputationGain: 5
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 6
   timeLimit: 1200
 
 - type: ncFixerMission
   id: NCFixerVanceArson
   fixer: NCFixerVance
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Sabotage
   name: nc-fixer-mission-vancearson
   description: nc-fixer-mission-vancearson-desc
@@ -393,7 +394,7 @@
 - type: ncFixerMission
   id: NCFixerVanceBankHack
   fixer: NCFixerVance
-  tier: NCMissionTierLow
+  tier: NCMissionTierModerate
   kind: Retrieval
   name: nc-fixer-mission-vancebankhack
   description: nc-fixer-mission-vancebankhack-desc
@@ -412,11 +413,12 @@
   kind: Retrieval
   name: nc-fixer-mission-bothatechcrate
   description: nc-fixer-mission-bothatechcrate-desc
+  minimumReputation: 10
   owner: HotZone
   item: NCMissionHotZoneTechCrate
   encounter: GangScavengersPost
   reward: 2500
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 2400
 
 - type: ncFixerMission
@@ -469,7 +471,7 @@
 - type: ncFixerMission
   id: NCFixerBothaOldNetDeep
   fixer: NCFixerBotha
-  tier: NCMissionTierVeryHigh
+  tier: NCMissionTierHigh
   kind: Retrieval
   name: nc-fixer-mission-bothaoldnetdeep
   description: nc-fixer-mission-bothaoldnetdeep-desc
@@ -513,7 +515,7 @@
   item: NCMissionMilitaryPrototype
   encounter: SixthStreetStronghold
   reward: 4000
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 5
   timeLimit: 2400
 
@@ -527,9 +529,9 @@
   minimumReputation: 25
   owner: Maelstrom
   item: NCMobHumanGangMaelstromBoss
-  encounter: GangMaelstromPost
-  reward: 3500
-  reputationGain: 5
+  encounter: GangMaelstromStronghold
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 5
   timeLimit: 2400
 
@@ -547,7 +549,7 @@
   item: NCMissionDrugBrick
   encounter: SixthStreetPost
   reward: 2000
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 1800
 
 # University District: Night City University, its labs and the Inquisitors squatting the old annex.
@@ -558,13 +560,13 @@
   kind: Retrieval
   name: nc-fixer-mission-insider-ncu-research
   description: nc-fixer-mission-insider-ncu-research-desc
-  minimumReputation: 25
+  minimumReputation: 50
   owner: NightCityUniversity
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityNightCityUniversityCampus
-  reward: 5000
-  reputationGain: 6
+  reward: 8000
+  reputationGain: 8
   reputationLoss: 5
   timeLimit: 2400
 
@@ -593,8 +595,8 @@
   owner: Inquisitors
   item: NCMissionSabotageTarget
   encounter: GangInquisitorsStronghold
-  reward: 3500
-  reputationGain: 5
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400
 
@@ -626,7 +628,7 @@
   item: NCMissionDataShard
   encounter: GangPhilharmonicVampyresStronghold
   reward: 4500
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 5
   timeLimit: 2400
 
@@ -640,7 +642,7 @@
   minimumReputation: 25
   owner: PhilharmonicVampyres
   item: NCMobHumanGangPhilharmonicVampyresBoss
-  encounter: GangPhilharmonicVampyresPost
+  encounter: GangPhilharmonicVampyresStronghold
   reward: 4000
   reputationGain: 6
   reputationLoss: 5
@@ -653,13 +655,13 @@
   kind: Retrieval
   name: nc-fixer-mission-insider-n54-footage
   description: nc-fixer-mission-insider-n54-footage-desc
-  minimumReputation: 25
+  minimumReputation: 50
   owner: Network54
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityNetwork54Bureau
-  reward: 5000
-  reputationGain: 6
+  reward: 8000
+  reputationGain: 8
   reputationLoss: 5
   timeLimit: 2400
 
@@ -691,8 +693,8 @@
   owner: TygerClaws
   item: NCMissionSabotageTarget
   encounter: GangTygerClawsStronghold
-  reward: 3500
-  reputationGain: 5
+  reward: 4000
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400
 
@@ -724,7 +726,7 @@
   item: NCMissionDrugBrick
   encounter: GangMaelstromPost
   reward: 2000
-  reputationGain: 3
+  reputationGain: 4
   timeLimit: 1800
 
 # Old City Center: ground zero. Scavengers on the surface and in the tunnels, the Arasaka Black Vault below.
@@ -740,7 +742,7 @@
   item: NCMobHumanGangScavengersBoss
   encounter: GangScavengersStronghold
   reward: 4500
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 5
   timeLimit: 2400
 
@@ -755,7 +757,7 @@
   owner: Scavengers
   reconPoints: 4
   encounter: GangScavengersPost
-  reward: 4000
+  reward: 3500
   reputationGain: 5
   reputationLoss: 4
   timeLimit: 2400
@@ -772,7 +774,7 @@
   item: NCMissionSabotageTarget
   encounter: GangScavengersStronghold
   reward: 4000
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400
 
@@ -815,7 +817,7 @@
   kind: Retrieval
   name: nc-fixer-mission-insider-black-vault
   description: nc-fixer-mission-insider-black-vault-desc
-  minimumReputation: 50
+  minimumReputation: 100
   owner: ArasakaRemnant
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
@@ -832,7 +834,7 @@
   kind: Retrieval
   name: nc-fixer-mission-botha-legacy
   description: nc-fixer-mission-botha-legacy-desc
-  minimumReputation: 50
+  minimumReputation: 100
   owner: ArasakaRemnant
   item: NCMissionMilitaryPrototype
   encounter: ArasakaVaultStronghold
@@ -864,7 +866,7 @@
   kind: Sabotage
   name: nc-fixer-mission-vlad-cold-reactor
   description: nc-fixer-mission-vlad-cold-reactor-desc
-  minimumReputation: 50
+  minimumReputation: 100
   owner: ArasakaRemnant
   item: NCMissionSabotageTarget
   encounter: ArasakaVaultStronghold
@@ -886,7 +888,7 @@
   item: NCMissionSabotageTarget
   encounter: GangScavengersStronghold
   reward: 4000
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 4
   timeLimit: 2400
 
@@ -900,9 +902,9 @@
   minimumReputation: 25
   owner: ScavengerTunnels
   item: NCMobHumanGangScavengersBoss
-  encounter: GangScavengersPost
+  encounter: GangScavengersStronghold
   reward: 4500
-  reputationGain: 5
+  reputationGain: 6
   reputationLoss: 5
   timeLimit: 2400
 
@@ -936,7 +938,7 @@
   item: NCMissionDrugBrick
   encounter: GangScavengersPost
   reward: 2500
-  reputationGain: 3
+  reputationGain: 4
   reputationLoss: 3
   timeLimit: 1800
 
